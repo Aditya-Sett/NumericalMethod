@@ -1,0 +1,625 @@
+1. //Newton Forward interpolation
+#include<stdio.h>
+int main()
+{
+    int n,i,j;
+    float x[100],y[100][100],a,h,u,p,sum;
+    printf("Enter the number of argument:");
+    scanf("%d",&n);
+    for(i=0;i<n;i++)
+    {
+        scanf("%f",&x[i]);
+        scanf("%f",&y[i][0]);
+    }
+    for(j=1;j<n;j++)
+    {
+        for(i=0;i<n-1-j;i++)
+        {
+            y[i][j]=y[i+1][j-1]-y[i][j-1];
+        }
+    }for(i=0;i<n;i++)
+    {
+        for(j=0;j<n-1-i;j++)
+        {
+            printf("%f",y[i][j]);
+        }
+        printf("\n");
+    }
+    printf("\nThe point of interpolation is:");
+    scanf("%f",&a);
+    h=x[i]-x[0];
+    u=(a-x[0])/h;
+    sum=y[0][0];
+    p=1.0;
+    for(j=1;j<n;j++)
+    {
+        p=p*(u-j+1)/j;
+        sum=sum+p*y[0][j];
+    }
+    printf("\nTne point of interpolation is:%f",a);
+    printf("\nThe sum of the points:%f",sum);
+    return 0;
+}
+
+2.//Newton Backword interpolation
+#include<stdio.h>
+int main()
+{
+    int n,i,j;
+    float x[100],y[100][100],a,h,u,p,sum;
+    printf("Enter the number of argument:");
+    scanf("%d",&n);
+    for(i=0;i<n;i++)
+    {
+        scanf("%f",&x[i]);
+        scanf("%f",&y[i][0]);
+    }
+    //construct the backword difference table
+    for(j=1;j<n;j++)
+    {
+        for(i=j;i<n;i++)
+        {
+            y[i][j]=y[i][j-1]-y[i-1][j-1];
+        }
+    }
+    //print the backword difference table
+    for(i=0;i<n;i++)
+    {
+        for(j=0;j<i;j++)
+        {
+            printf("%f",y[i][j]);
+        }
+        printf("\n");
+    }
+    printf("\nThe point of interpolation is:");
+    scanf("%f",&a);
+    h=x[1]-x[0];
+    u=(a-x[n-1])/h;
+    sum=y[n-1][0];
+    p=1.0;
+    for(j=1;j<n;j++)
+    {
+        p=p*(u+j-1)/j;
+        sum=sum+p*y[n-1][j];
+    }
+    printf("\nTne point of interpolation is:%f",a);
+    printf("\nThe sum of the points:%f",sum);
+    return 0;
+}
+
+
+3.//Lagranges Interpolation
+#include<stdio.h>
+int main()
+{
+    int n,i,j;
+    float x[100],y[100],a,p,sum=0.0;
+    printf("Enter the number of argument:");
+    scanf("%d",&n);
+    for(i=0;i<n;i++)
+    {
+        printf("x[%d] = ",i);
+        scanf("%f",&x[i]);
+
+        printf("y[%d] = ",i);
+        scanf("%f",&y[i]);
+    }
+    printf("\nThe point of interpolation is:");
+    scanf("%f",&a);
+    for(i=0;i<n;i++)
+    {
+        p=1.0;
+        for(j=0;j<n;j++)
+        {
+            if(i!=j)
+            {
+                p=p*(a-x[j])/(x[i]-x[j]);
+            }
+        }
+        sum=sum+p*y[i];
+    }
+    printf("\nTne point of interpolation is:%f",a);
+    printf("\nThe sum of the points:%f",sum);
+    return 0;
+}
+
+
+
+4./*//Trapezoidal rule
+#include<stdio.h>
+#include<math.h>
+float f(float x)
+{
+    return (x*sin(x)+pow(x,3));
+}
+int main()
+{
+    int i;
+    float I,h,sum=0.0,a,b,n;
+    printf("trapezoidal rule");
+    printf("\nEnter the lower limit:");
+    scanf("%f",&a);
+    printf("\nEnter the upper limit:");
+    scanf("%f",&b);
+    printf("\nEnter the number of sub intervals:");
+    scanf("%f",&n);
+    h=(b-a)/n;
+    printf("\nThe value of the step length is:%f",h);
+    sum=f(a)+f(b);
+    printf("\nThe value of sum is:%f",sum);
+    for(i=1;i<n;i++)
+    {
+        sum=sum+2*f(a+i*h);
+    }
+    I=(h*sum)/2;
+    printf("\nThe value of the integration is:%f",I);
+    return 0;
+}
+    */
+#include<stdio.h>
+#include<math.h>
+float f(float x)
+{
+    return (x*sin(x)+pow(x,3));
+}
+int main()
+{
+    int i;
+    float I,h,sum=0.0,a,b,n;
+    printf("Simpson's 1/3 rule");
+    printf("\nEnter the lower limit:");
+    scanf("%f",&a);
+    printf("\nEnter the upper limit:");
+    scanf("%f",&b);
+    printf("\nEnter the number of sub intervals:");
+    scanf("%f",&n);
+    h=(b-a)/n;
+    printf("\nThe value of the step length is:%f",h);
+    sum=f(a)+f(b);
+    printf("\nThe value of sum is:%f",sum);
+    for(i=1;i<n;i++)
+    {
+        if((i%2)==0)
+        {
+            sum=sum+2*f(a+i*h);
+        }
+        else
+        {
+            sum=sum+4*f(a+i*h);
+        }
+    }
+    I=(h*sum)/3;
+    printf("\nThe value of the integration is:%f",I);
+    return 0;
+}
+
+
+5./*
+//Bisection Method
+#include<stdio.h>
+#include<math.h>
+float f(float x)
+{
+    return pow(x,3)-3*x-5;
+}
+int main()
+{
+    float e,a,b,x;
+    printf("Bisection method");
+    printf("\nEnter the lower limit:");
+    scanf("%f",&a);
+    printf("\nEnter the upper limit:");
+    scanf("%f",&b);
+    printf("\nEnter the error:");
+    scanf("%f",&e);
+    printf("\nRoot lies in between %f and %f:",a,b);
+    do
+    {
+        x=(a+b)/2;
+        if(f(b) * f(x) < 0)
+        {
+            a=x;
+        }
+        else
+        {
+            b=x;
+        }
+    }
+    while (fabs(f(x))>e);
+    printf("\nThe root is:%f",x);
+    return 0;
+}
+    */
+   /*
+ //Regula falsi
+#include<stdio.h>
+#include<math.h>
+float f(float x)
+{
+    return pow(x,3)-3*x-5;
+}
+int main()
+{
+    float e,a,b,x;
+    printf("Regula falsi method");
+    printf("\nEnter the lower limit:");
+    scanf("%f",&a);
+    printf("\nEnter the upper limit:");
+    scanf("%f",&b);
+    printf("\nEnter the error:");
+    scanf("%f",&e);
+    printf("\nRoot lies in between %f and %f:",a,b);
+    do
+    {
+        x=(a*f(b)-b*f(a))/(f(b)-f(a));
+        if(f(b) * f(x) < 0)
+        {
+            a=x;
+        }
+        else
+        {
+            b=x;
+        }
+    }
+    while (fabs(f(x))>e);
+    printf("\nThe root is:%f",x);
+    return 0;
+}
+*/
+//Newton rapson Method
+#include<stdio.h>
+#include<math.h>
+float f(float x)
+{
+    return pow(x,3)-3*x-5;
+}
+float df(float x)
+{
+    return 3*pow(x,2)-3;
+}
+int main()
+{
+    float e,a,b,x,x0;
+    printf("Newton raption method");
+    printf("\nEnter the lower limit:");
+    scanf("%f",&a);
+    printf("\nEnter the upper limit:");
+    scanf("%f",&b);
+    printf("\nEnter the error:");
+    scanf("%f",&e);
+    printf("\nRoot lies in between %f and %f:",a,b);
+    x0=(a+b)/2;
+    printf("\nThe value of x0 is:%f",x0);
+    do
+    {
+        x=x0-f(x0)/df(x0);
+        x0=x;
+    }
+    while (fabs(f(x))>e);
+    printf("\nThe root is:%f",x);
+    return 0;
+}
+
+
+6./*//Euler method
+#include<stdio.h>
+float f(float x,float y)
+{
+    return (3*x)+(y*y);
+}
+int main()
+{
+    float x0,y0,h,xn;
+    printf("Euler method");
+    printf("\nEnter the initial value of x and y:");
+    scanf("%f %f",&x0,&y0);
+    printf("\nEnter the step length:");
+    scanf("%f",&h);
+    printf("\nEnter the final value of x:");
+    scanf("%f",&xn);
+    do
+    {
+        y0=y0+h*f(x0,y0);
+        x0=x0+h;
+    }
+    while(x0<xn-h);
+    printf("\nThe value of y is:%f",y0);
+    return 0;
+    
+}
+    */
+//Renga kutta method 
+#include<stdio.h>
+float f(float x,float y)
+{
+    return (3*x)+(y*y);
+}
+int main()
+{
+    float x0,y0,h,xn,k,k1,k2,k3,k4;
+    printf("R-K method");
+    printf("\nEnter the initial value of x and y:");
+    scanf("%f %f",&x0,&y0);
+    printf("\nEnter the step length:");
+    scanf("%f",&h);
+    printf("\nEnter the final value of x:");
+    scanf("%f",&xn);
+    do
+    {
+        k1=h*f(x0,y0);
+        k2=h*f(x0+h/2,y0+k1/2);
+        k3=h*f(x0+h/2,y0+k2/2);
+        k4=h*f(x0+h,y0+k3);
+        k=(k1+2*k2+2*k3+k4)/6;
+        y0=y0+k;
+        x0=x0+h;
+    }
+    while(x0<xn-h);
+    printf("\nThe value of y is:%f",y0);
+    return 0;
+    
+}
+
+
+7.#include<stdio.h>
+int main()
+{
+    int n,i;
+    printf("Enter the number of points:");
+    scanf("%d",&n);
+    float x[n],y[n],sumx=0,sumy=0,sumxy=0,sumx2=0,a,b;
+    for(i=0;i<n;i++)
+    {
+        printf("\nThe value of x[%d]",i);
+        scanf("%f",&x[i]);
+        printf("\nThe value of y[%d]",i);
+        scanf("%f",&y[i]);
+    }
+    for(i=0;i<n;i++)
+    {
+        sumx=sumx+x[i];
+        sumy=sumy+y[i];
+        sumxy=sumxy+x[i]*y[i];
+        sumx2=sumx2+x[i]*x[i];
+    }
+    a=(sumx2*sumy-sumx*sumxy)/(n*sumx2-sumx*sumx);
+    b=(n*sumxy-sumx*sumy)/(n*sumx2-sumx*sumx);
+    printf("\nThe equation of the straight line is y=(%f)+(%f)*x",a,b);
+    return 0;
+}
+
+#include<stdio.h>
+#include<math.h>
+int main()
+{
+    int n,i;
+    printf("Enter the number of points:");
+    scanf("%d",&n);
+    float x[n],y[n],Y[n],sumx=0,sumY=0,sumxY=0,sumx2=0,a,A,b;
+    for(i=0;i<n;i++)
+    {
+        printf("\nThe value of x[%d]",i);
+        scanf("%f",&x[i]);
+        printf("\nThe value of y[%d]",i);
+        scanf("%f",&y[i]);
+    }
+    for(i=0;i<n;i++)
+    {
+        Y[i]=log(y[i]);
+    }
+    for(i=0;i<n;i++)
+    {
+        sumx=sumx+x[i];
+        sumY=sumY+Y[i];
+        sumxY=sumxY+x[i]*Y[i];
+        sumx2=sumx2+x[i]*x[i];
+    }
+    A=(sumx2*sumY-sumx*sumxY)/(n*sumx2-sumx*sumx);
+    b=(n*sumxY-sumx*sumY)/(n*sumx2-sumx*sumx);
+    a=exp(A);
+    printf("\n y=(%f)*e^(%f*x)",a,b);
+    return 0;
+}
+
+
+8.
+#include<stdio.h>
+#include<math.h>
+int main()
+{
+    int i,n,k,max;
+    float sum=0,freq=0;
+    printf("Enter the size of the class:");
+    scanf("%d",&n);
+    float ul[n],ll[n],f[n],x[n],cf[n];
+    for(i=0;i<n;i++)
+    {
+        printf("\nClass[%d]",i);
+        printf("\nEnter the value of lower limit:");
+        scanf("%f",&ll[i]);
+        printf("\nEnter the value of upper limit:");
+        scanf("%f",&ul[i]);
+        printf("\nEnter the value of frequency:");
+        scanf("%f",&f[i]);
+    }
+    for(i=0;i<n;i++)
+    {
+        x[i]=(ul[i]+ll[i])/2;
+        sum=sum+x[i]*f[i];
+        freq=freq+f[i];
+    }
+    float mean,sd,sum1=0;
+    mean=sum/freq;
+    for(i=0;i<n;i++)
+    {
+        sum1=sum1+(x[i]-mean)*(x[i]-mean)*f[i];
+    }
+    sd=sqrt(sum1/freq);
+    printf("\nMean is: %0.3f",mean);
+    printf("\nStandard daviation is :%0.3f",sd);
+    float h,median,mode,N;
+    h=ul[0]-ll[0];
+    cf[0]=f[0];
+    for(i=0;i<n;i++)
+    {
+        cf[i]=cf[i-1]+f[i];
+    }
+    N=cf[n-1];
+    for(i=0;i<n;i++)
+    {
+        if(cf[i]>=N/2)
+        {
+            break;
+        }
+    }
+    median=ll[i]+(N/2-cf[i-1])*h/f[i];
+    i=0;
+    k=0;
+    max=0;
+    do
+    {
+        if(max<f[i])
+        {
+            max=f[i];
+            k=i;
+        }
+        i++;
+    }
+    while(i<n);
+        mode=ll[k]+(f[k]-f[k-1])*h/(2*f[k]-f[k-1]-f[k+1]);
+        printf("\nThe median is :%0.3f",median);
+        printf("\nThe mode is :%0.3f",mode);
+        return 0;
+}
+
+
+9.//Gauss Elemination
+#include<stdio.h>
+int main()
+{
+    int n, i, j, k;
+    float a[50][50], x[50], m, sum;
+    printf("Enter the number of equation: ");
+    scanf("%d", &n);
+    printf("\nRequired equation using augmented matrix:\n");
+    for (i=0; i<n; i++)
+    {
+        for(j=0; j<=n; j++)
+        {
+            scanf("%f", & a[i][j]);
+        }
+    }
+    printf("\nUpper triangular matrix:\n");
+    for(k=0; k<n-1; k++)
+    {
+        for(i=k+1; i<n; i++)
+        {
+            m = a[i][k]/a[k][k];
+            for (j=k; j<=n; j++)
+            {
+                a[i][j] = a[i][j] - m * a[k][j];
+            }
+        }
+    }
+    for(i=0; i<n; i++)
+    {
+        printf("\n");
+        for(j=0; j<n; j++)
+        {
+        printf("%0.1f ", a[i][j]);
+        }
+    }
+    for (i=n-1; i>=0; i--)
+    {
+        sum = 0;
+        for(j=i+1; j<n; j++)
+        {
+            sum = sum + a[i][j] * x[j];
+        }
+        x[i] = (a[i][n] - sum)/a[i][i];
+    }
+    printf("\nThe solution is: ");
+    for(i=0; i<n; i++)
+    {
+        printf("%0.1f ", x[i]);
+    }
+    return 0;
+}
+
+10.
+#include<stdio.h>
+#include<stdlib.h>
+#include<math.h>
+
+int main()
+{
+        int n,i,j;
+        float er,as,a[10][10],b[10],x0[10],x[10],key,sum;
+
+        printf("Enter the number of matrix:");
+        scanf("%d",&n);
+
+        printf("\nEnter the stopping criteria:");
+        scanf("%f",&er);
+
+        //printf("\nEnter the Coefficients aim:");
+        //scanf("%f",&as);
+
+        // printf("\nnow the mat is printed");
+
+        printf("\nEnter matrix: \n");
+
+        for(i=1;i<=n;i++)
+        {
+            for(j=1;j<=n;j++)
+            {
+                // printf("%d %d:",i,j);
+                scanf("%f",&a[i][j]);
+            }
+        }
+
+        printf("\nEnter value: \n");
+
+        for(i=1;i<=n;i++)
+        {
+            scanf("%f",&b[i]);
+        }
+
+        for(i=1;i<=n;i++)
+        {
+            x0[i]=0;
+            do
+            {
+
+                    key=0.0;
+                    for(i=1;i<=n;i++)
+                    {
+                        sum=b[i];
+                        for(j=1;j<=n;j++)
+                        {
+                            if(j!=i)
+                            {
+                                sum-=a[i][j]*x0[j];
+                            }
+                        }
+                        x[i]=sum/a[i][i];
+                        if(fabs((x[i]-x0[i])/x[i])>er)
+                        {
+                                key=1;
+                        }
+
+                        x0[i]=x[i];
+                    }
+            }
+    while(key==1);
+        }
+    printf("\nResult: \n");
+
+    for(i=1;i<=n;i++)
+    {
+            printf("\nx[%d]: %.3f",i,x[i]);
+    }
+
+    return 0;
+}
+	
